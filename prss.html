@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Porsche — Heritage & Performance</title>
+  <meta name="description" content="Simple Porsche-themed demo page — hero, specs, gallery." />
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#e31b23; --muted:#9aa5b1; --glass:rgba(255,255,255,0.04);
+      --maxw:1100px; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; background:linear-gradient(180deg,#071021 0%,var(--bg) 60%); color:#e6eef6;
+      -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+    .wrap{max-width:var(--maxw); margin:36px auto; padding:20px;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+    .logo{display:flex; gap:10px; align-items:center; font-weight:700; letter-spacing:0.6px}
+    .logo .mark{background:linear-gradient(90deg,#fff,#ffd6d6); color:#0b0b0b; padding:8px 12px; border-radius:8px; font-weight:800;}
+    nav a{color:var(--muted); text-decoration:none; margin-left:16px;}
+    nav a:hover{color:#fff}
+    .hero{
+      margin-top:28px; display:grid; grid-template-columns:1fr 420px; gap:28px; align-items:center;
+    }
+    .hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.03)); padding:28px; border-radius:16px; box-shadow:0 6px 30px rgba(0,0,0,0.6);}
+    .headline{font-size:34px; margin:0 0 10px; font-weight:800;}
+    .sub{color:var(--muted); margin-bottom:16px;}
+    .cta{display:flex; gap:12px; align-items:center;}
+    .btn{
+      background:var(--accent); color:#fff; border:none; padding:12px 18px; border-radius:12px; font-weight:700; cursor:pointer;
+      box-shadow:0 6px 24px rgba(227,27,35,0.18);
+    }
+    .btn.secondary{background:transparent; border:1px solid rgba(255,255,255,0.06); color:var(--muted); font-weight:600;}
+    .car-preview{position:relative; border-radius:14px; overflow:hidden; background:url('https://images.unsplash.com/photo-1511919851601-7340c5c4d9ee?q=80&w=1200&auto=format&fit=crop') center/cover no-repeat; height:320px; box-shadow:0 10px 40px rgba(0,0,0,0.6);}
+    .car-overlay{position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.0) 20%, rgba(0,0,0,0.5) 100%); display:flex; align-items:flex-end; padding:20px;}
+    .specs{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:18px}
+    .spec{background:var(--glass); padding:12px; border-radius:10px; text-align:center;}
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:22px;}
+    .gallery img{width:100%; height:120px; object-fit:cover; border-radius:10px;}
+    footer{margin-top:42px; padding:18px 0; color:var(--muted); display:flex; justify-content:space-between; align-items:center;}
+    @media(max-width:920px){
+      .hero{grid-template-columns:1fr; }
+      .car-preview{height:220px}
+      .specs{grid-template-columns:repeat(2,1fr)}
+      .gallery{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:520px){
+      .specs{grid-template-columns:1fr}
+      .gallery img{height:100px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><div class="mark">PORSCHE</div><div style="font-size:14px;color:var(--muted)">Heritage • Performance</div></div>
+      <nav>
+        <a href="#models">Models</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <h1 class="headline">Pure Performance. Timeless Design.</h1>
+        <p class="sub">Explore Porsche-inspired design — a light demo page built with simple HTML/CSS and a touch of JavaScript. Replace images and text to make it yours.</p>
+
+        <div class="specs" id="models">
+          <div class="spec">
+            <div style="font-weight:700">0–100 km/h</div>
+            <div style="font-size:18px">2.7 s</div>
+            <div style="color:var(--muted);font-size:13px">Acceleration</div>
+          </div>
+          <div class="spec">
+            <div style="font-weight:700">Top Speed</div>
+            <div style="font-size:18px">320 km/h</div>
+            <div style="color:var(--muted);font-size:13px">Maximum</div>
+          </div>
+          <div class="spec">
+            <div style="font-weight:700">Power</div>
+            <div style="font-size:18px">550 HP</div>
+            <div style="color:var(--muted);font-size:13px">Engine</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px" class="cta">
+          <button class="btn" onclick="bookTestDrive()">Book a Test Drive</button>
+          <button class="btn secondary" onclick="scrollToGallery()">View Gallery</button>
+        </div>
+      </div>
+
+      <aside class="car-preview" aria-hidden="true">
+        <div class="car-overlay">
+          <div style="color:#fff">
+            <div style="font-weight:800;font-size:18px">Porsche 911 • Carrera</div>
+            <div style="color:var(--muted);font-size:13px">A concise demo preview image — swap it for your own photos.</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section id="gallery" style="margin-top:10px">
+      <h3 style="margin:14px 0 6px">Gallery</h3>
+      <div class="gallery">
+        <img src="https://images.unsplash.com/photo-1519643381401-22c77e60520e?q=80&w=800&auto=format&fit=crop" alt="car 1">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?q=80&w=800&auto=format&fit=crop" alt="car 2">
+        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763?q=80&w=800&auto=format&fit=crop" alt="car 3">
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h3 style="margin:8px 0 6px">Contact</h3>
+      <div style="display:flex; gap:12px; flex-wrap:wrap;">
+        <div style="flex:1; min-width:240px; background:var(--card); padding:16px; border-radius:12px;">
+          <form id="contactForm" onsubmit="submitForm(event)">
+            <label style="display:block; font-size:13px; color:var(--muted)">Name</label>
+            <input required name="name" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:10px" />
+            <label style="display:block; font-size:13px; color:var(--muted)">Email</label>
+            <input required type="email" name="email" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:10px" />
+            <label style="display:block; font-size:13px; color:var(--muted)">Message</label>
+            <textarea required name="message" rows="4" style="width:100%; padding:10px; border-radius:8px; border:none; margin-bottom:10px"></textarea>
+            <button class="btn" type="submit">Send</button>
+          </form>
+        </div>
+
+        <div style="flex:1; min-width:220px; padding:16px; color:var(--muted)">
+          <p style="margin:0 0 8px"><strong>Dealer:</strong> Porsche Demo Center</p>
+          <p style="margin:0 0 8px"><strong>Location:</strong> 123 Performance Ave</p>
+          <p style="margin:0"><strong>Phone:</strong> +91 99999 99999</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="year"></span> Porsche — Demo</div>
+      <div style="color:var(--muted)">Built with ❤️ • Simple HTML/CSS</div>
+    </footer>
+  </div>
+
+  <script>
+    // small interactive bits
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function bookTestDrive(){
+      const name = prompt("Enter your name to request a test drive (demo):");
+      if(!name) return alert("Canceled.");
+      alert("Thanks, " + name + "! We'll contact you about a test drive (demo).");
+    }
+
+    function scrollToGallery(){
+      document.querySelector('#gallery').scrollIntoView({behavior:'smooth'});
+    }
+
+    function submitForm(e){
+      e.preventDefault();
+      const f=new FormData(e.target);
+      // Demo behaviour: show simple message. Replace with real form submission as needed.
+      alert(`Thanks ${f.get('name')} — we got your message. (Demo only)`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>
